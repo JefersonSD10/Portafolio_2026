@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio | Jeferson Sandoval Díaz</title>
+  <style>
+
+        /* Header con foto profesional */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      animation: fadeDown 1s ease;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Foto de perfil con animación */
+    .profile-image-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 2rem;
+      z-index: 1;
+    }
+
+    .profile-image {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid rgba(102, 126, 234, 0.5);
+      object-fit: cover;
+      animation: profilePulse 3s ease-in-out infinite;
+      box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    @keyframes profilePulse {
+      0%, 100% { 
+        box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+        transform: scale(1);
+      }
+      50% { 
+        box-shadow: 0 0 60px rgba(102, 126, 234, 0.9);
+        transform: scale(1.02);
+      }
+    }
+
+    .profile-image-container::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      background: var(--gradient);
+      opacity: 0.3;
+      animation: spin 3s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    header h1 { 
+      position: relative;
+      z-index: 1;
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5)); }
+      to { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8)); }
+    }
+
+    header p { 
+      position: relative;
+      z-index: 1;
+      font-size: 1.3rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    /* Botones CTA */
+    .cta-buttons {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: rgba(102, 126, 234, 0.8);
+      transform: translateY(-3px);
+    }
+
+    /* Mensaje de disponibilidad */
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      color: var(--success);
+      font-weight: 600;
+      animation: pulse 2s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .availability-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    :root {
+      --primary: #0f172a;
+      --secondary: #3b82f6;
+      --accent: #06b6d4;
+      --bg: #0a0e1a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Partículas de fondo animadas */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(100px, -1000px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Header con efecto glassmorphism */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5rem 2rem;
+      text-align: center;
+      animation: fadeDown 1s ease;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header h1 { 
+      position: relative;
+      z-index: 1;
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5)); }
+      to { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8)); }
+    }
+
+    header p { 
+      position: relative;
+      z-index: 1;
+      font-size: 1.3rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 2rem;
+      animation: fadeUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--gradient);
+      border-radius: 2px;
+      animation: expand 0.6s ease forwards;
+    }
+
+    @keyframes expand {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+
+    /* Grid mejorado */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Cards con efecto hover avanzado */
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .card:hover::before {
+      opacity: 0.1;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: rgba(102, 126, 234, 0.5);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      transition: all 0.5s ease;
+      filter: grayscale(30%) brightness(0.8);
+    }
+
+    .card:hover img {
+      transform: scale(1.08) rotate(2deg);
+      filter: grayscale(0%) brightness(1);
+    }
+
+    .card h3 { 
+      color: var(--text);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Tags mejorados */
+    .tag {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 0.3rem 0.3rem 0 0;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Perfil profesional mejorado */
+    .profile-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      margin-bottom: 2rem;
+    }
+
+    .profile-box p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .profile-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer moderno */
+    footer {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+
+    footer a { 
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    footer a:hover::after {
+      width: 100%;
+    }
+
+    footer a:hover {
+      color: #06b6d4;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.5rem; }
+      header p { font-size: 1.1rem; }
+      h2 { font-size: 2rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Barra de scroll personalizada */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gradient);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+
+
+    /* === Hover 3D real para cards === */
+.card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card:hover {
+  transform: rotateX(6deg) rotateY(-6deg) translateY(-12px);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Partículas de fondo -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+<!-- Partículas de fondo -->
+<div class="particles" id="particles"></div>
+
+
+  <header>
+    <div class="profile-image-container">
+      <img src="images/profile.jpg" alt="Jeferson Sandoval" class="profile-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Crect fill=%22%23667eea%22 width=%22180%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2260%22 fill=%22white%22%3EJS%3C/text%3E%3C/svg%3E'" />
+    </div>
+    <h1>Jeferson Joseph Sandoval Díaz</h1>
+    <p>Presales Engineer | Networking & Telecomunicaciones | Ciberseguridad</p>
+    <div class="availability-badge">
+      <span class="availability-dot"></span>
+      Disponible para nuevas oportunidades
+    </div>
+    <div class="cta-buttons">
+  <a href="mailto:sandovaldiazjeferson@gmail.com" class="btn btn-primary">
+    📧 Contáctame
+  </a>
+
+  <a href="cv/CV_2026.pdf" 
+     class="btn btn-primary"
+     download
+     aria-label="Descargar CV en PDF">
+    ⬇️ Descargar CV
+  </a>
+
+  <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank" class="btn btn-secondary">
+    💼 LinkedIn
+  </a>
+
+  <a href="https://github.com/JefersonSD10" target="_blank" class="btn btn-secondary">
+    💻 GitHub
+  </a>
+</div>
+
+
+  </header>
+
+  <section>
+    <h2>Perfil Profesional</h2>
+    <div class="profile-box">
+      <p>
+        Ingeniero de Tecnologías de Información y Sistemas con experiencia en preventa técnica, diseño, documentación y evaluación de proyectos de telecomunicaciones. He participado en proyectos reales para sectores hospitality, industrial, corporativo y de infraestructura crítica, colaborando estrechamente con áreas comerciales, preventa y ejecución.
+      </p>
+      <p style="margin-top: 1rem;">
+        Mi especialidad es transformar requerimientos del cliente en arquitecturas técnicas viables, escalables y correctamente presupuestadas, apoyándome en herramientas como Ekahau y AutoCAD, asegurando coherencia entre diseño, medición, costos y ejecución.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Clientes y Sectores</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🌐 Telecomunicaciones</h3>
+        <p>Claro, Entel, Telefónica, Win, Hispasat</p>
+      </div>
+      <div class="card">
+        <h3>🏭 Industrial</h3>
+        <p>Inka's Berries, Cartavio Run Company, ETEX</p>
+      </div>
+      <div class="card">
+        <h3>🏢 Corporativo & Retail</h3>
+        <p>Grupo Gloria, Farmex, Bimbo</p>
+      </div>
+      <div class="card">
+        <h3>🏨 Hospitality</h3>
+        <p>Casa Andina (3 sedes), Aeropuertos del Perú</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proyectos Destacados</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/1.png" alt="Casa Andina" />
+        <h3>Casa Andina Hotels</h3>
+        <p>Diseño de red Wi‑Fi empresarial para <strong>3 sedes: Cusco, Arequipa y Ayacucho</strong>. Incluyó levantamiento técnico, simulación RF en Ekahau, definición de APs, canalización y documentación ejecutiva.</p>
+        <span class="tag">Hospitality</span><span class="tag">Ekahau</span><span class="tag">Wi‑Fi</span>
+      </div>
+
+      <div class="card">
+        <img src="images/6.png" alt="Grupo Gloria" />
+        <h3>Grupo Gloria</h3>
+        <p>Participación en proyectos de networking y seguridad para <strong>4 sedes</strong>, considerando estandarización de diseño, segmentación de red, continuidad operativa y soporte a preventa.</p>
+        <span class="tag">Multisite</span><span class="tag">Networking</span>
+      </div>
+
+      <div class="card">
+        <img src="images/7.png" alt="Farmex" />
+        <h3>Farmex</h3>
+        <p>Soporte técnico en preventa, levantamiento de información y validación de infraestructura de red para entornos corporativos.</p>
+        <span class="tag">Preventa</span><span class="tag">Assessment</span>
+      </div>
+
+      <div class="card">
+        <img src="images/2.png" alt="Lima Airports" />
+        <h3>Lima Airport Partners</h3>
+        <p>Soporte técnico en proyectos de telecomunicaciones para infraestructura aeroportuaria, validando soluciones de red y alta disponibilidad.</p>
+        <span class="tag">Critical Infra</span><span class="tag">Networking</span>
+      </div>
+
+      <div class="card">
+        <img src="images/3.png" alt="Inka Berries" />
+        <h3>Inka's Berries – Ica</h3>
+        <p>Levantamiento de información y soporte técnico para infraestructura de red en entorno agroindustrial.</p>
+        <span class="tag">Industrial</span><span class="tag">Field Work</span>
+      </div>
+
+      <div class="card">
+        <img src="images/4.png" alt="Cartavio" />
+        <h3>Cartavio Run Company – Trujillo</h3>
+        <p>Participación en proyectos de telecomunicaciones industriales, evaluando conectividad y soporte a operación continua.</p>
+        <span class="tag">Industrial</span><span class="tag">Networking</span>
+      </div>
+
+      <div class="card">
+        <img src="images/5.png" alt="ETEX" />
+        <h3>ETEX</h3>
+        <p>Soporte técnico y participación en diseño de infraestructura de red corporativa alineada a buenas prácticas de seguridad.</p>
+        <span class="tag">Corporate</span><span class="tag">Networking</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certificaciones & Formación Técnica</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Cisco</h3>
+        <p>Black Belt (Networking, Switching, Secure Networking, SASE, Cisco 360), CCNA Introduction to Networks, Packet Tracer.</p>
+        <span class="tag">Cisco</span>
+      </div>
+      <div class="card">
+        <h3>AWS Academy</h3>
+        <p>Cloud Foundations, Security, Architecting, Data Engineering, Generative AI.</p>
+        <span class="tag">AWS</span>
+      </div>
+      <div class="card">
+        <h3>Red Hat</h3>
+        <p>RH134 System Administration II, RH294 Linux Automation with Ansible.</p>
+        <span class="tag">Linux</span>
+      </div>
+      <div class="card">
+        <h3>Fortinet</h3>
+        <p>SD‑WAN Sales Training, Secure Networking – Firewall.</p>
+        <span class="tag">Fortinet</span>
+      </div>
+      <div class="card">
+        <h3>A10 Networks</h3>
+        <p>Certified Sales Professional, Technical Associate.</p>
+        <span class="tag">Security</span>
+      </div>
+      <div class="card">
+        <h3>Otros</h3>
+        <p>CAPM Power (PMI), Excel Avanzado, Power BI con IA, Inglés ICPNA.</p>
+        <span class="tag">PMI</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Herramientas Clave</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Networking</h3>
+        <p>Ekahau, Cisco Packet Tracer, Linux, Putty</p>
+      </div>
+      <div class="card">
+        <h3>Diseño & Costos</h3>
+        <p>AutoCAD, Excel Avanzado</p>
+      </div>
+      <div class="card">
+        <h3>Gestión & Reporting</h3>
+        <p>Power BI, SQL, GitHub</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Lima – Perú<br/>
+      <a href="mailto:sandovaldiazjeferson@gmail.com">sandovaldiazjeferson@gmail.com</a><br/>
+      <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank">LinkedIn</a> |
+      <a href="https://github.com/JefersonSD10" target="_blank">GitHub</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+  // Crear partículas animadas
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 20 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+    particlesContainer.appendChild(particle);
+  }
+
+  // Animación de scroll suave para secciones
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(section => {
+    observer.observe(section);
+  });
+
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = -(y - centerY) / 15;
+      const rotateY = (x - centerX) / 15;
+
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateX(0) rotateY(0)';
+    });
+  });
+</script>
+
+
+
+</body>
+</html>
