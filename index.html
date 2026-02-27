@@ -4,231 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portafolio | Jeferson Sandoval Díaz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
   <style>
-
-        /* Header con foto profesional */
-    header {
-      position: relative;
-      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 5rem 2rem 4rem;
-      text-align: center;
-      animation: fadeDown 1s ease;
-      overflow: hidden;
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-      animation: rotate 30s linear infinite;
-    }
-
-    @keyframes rotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-50px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Foto de perfil con animación */
-    .profile-image-container {
-      position: relative;
-      width: 180px;
-      height: 180px;
-      margin: 0 auto 2rem;
-      z-index: 1;
-    }
-
-    .profile-image {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 4px solid rgba(102, 126, 234, 0.5);
-      object-fit: cover;
-      animation: profilePulse 3s ease-in-out infinite;
-      box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-
-    @keyframes profilePulse {
-      0%, 100% { 
-        box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
-        transform: scale(1);
-      }
-      50% { 
-        box-shadow: 0 0 60px rgba(102, 126, 234, 0.9);
-        transform: scale(1.02);
-      }
-    }
-
-    .profile-image-container::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      right: -10px;
-      bottom: -10px;
-      border-radius: 50%;
-      background: var(--gradient);
-      opacity: 0.3;
-      animation: spin 3s linear infinite;
-      z-index: -1;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    header h1 { 
-      position: relative;
-      z-index: 1;
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #667eea 0%, #06b6d4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      animation: glow 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5)); }
-      to { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8)); }
-    }
-
-    header p { 
-      position: relative;
-      z-index: 1;
-      font-size: 1.3rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 2rem;
-    }
-
-    /* Botones CTA */
-    .cta-buttons {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-
-    .btn {
-      padding: 1rem 2.5rem;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      border: none;
-      position: relative;
-      overflow: hidden;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: var(--gradient);
-      color: white;
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 2px solid rgba(102, 126, 234, 0.5);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(102, 126, 234, 0.1);
-      border-color: rgba(102, 126, 234, 0.8);
-      transform: translateY(-3px);
-    }
-
-    /* Mensaje de disponibilidad */
-    .availability-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.5rem 1.5rem;
-      border-radius: 50px;
-      color: var(--success);
-      font-weight: 600;
-      animation: pulse 2s ease-in-out infinite;
-      position: relative;
-      z-index: 1;
-    }
-
-    .availability-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--success);
-      border-radius: 50%;
-      animation: blink 2s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
     :root {
       --primary: #0f172a;
       --secondary: #3b82f6;
       --accent: #06b6d4;
-      --bg: #0a0e1a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --accent2: #a78bfa;
+      --bg: #070b14;
+      --card: #111827;
+      --card2: #161f30;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --success: #10b981;
       --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient2: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      --gradient3: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
     }
     
-    * { 
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'DM Sans', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Partículas de fondo animadas */
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Particles ── */
     .particles {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
     }
@@ -237,580 +55,1129 @@
       position: absolute;
       width: 2px;
       height: 2px;
-      background: rgba(59, 130, 246, 0.3);
+      background: rgba(59, 130, 246, 0.4);
       border-radius: 50%;
       animation: float 20s infinite ease-in-out;
     }
 
     @keyframes float {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      0%, 100% { transform: translate(0, 0); opacity: 0; }
       10% { opacity: 1; }
       90% { opacity: 1; }
-      100% { transform: translate(100px, -1000px) rotate(360deg); opacity: 0; }
+      100% { transform: translate(80px, -900px); opacity: 0; }
     }
 
-    /* Header con efecto glassmorphism */
+    /* ── Header ── */
     header {
       position: relative;
-      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 5rem 2rem;
+      z-index: 1;
+      padding: 6rem 2rem 5rem;
       text-align: center;
-      animation: fadeDown 1s ease;
+      animation: fadeDown 0.9s ease both;
       overflow: hidden;
     }
 
     header::before {
       content: '';
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-      animation: rotate 30s linear infinite;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(102, 126, 234, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
+      z-index: 0;
     }
 
-    @keyframes rotate {
+    header > * { position: relative; z-index: 1; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Profile image ── */
+    .profile-image-container {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+
+    .profile-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #667eea, #06b6d4, #a78bfa, #667eea);
+      animation: spin 4s linear infinite;
+      opacity: 0.7;
+    }
+
+    .profile-ring-mask {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .profile-image {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(102, 126, 234, 0.4);
+      z-index: 1;
+      box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-50px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ── Header text ── */
+    .header-eyebrow {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      opacity: 0.9;
     }
 
-    header h1 { 
-      position: relative;
-      z-index: 1;
-      font-size: 3.5rem;
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
       font-weight: 800;
-      background: linear-gradient(135deg, #667eea 0%, #06b6d4 100%);
+      background: linear-gradient(135deg, #e2e8f0 20%, #667eea 60%, #06b6d4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 1rem;
-      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 0.8rem;
+      line-height: 1.15;
     }
 
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5)); }
-      to { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8)); }
-    }
-
-    header p { 
-      position: relative;
-      z-index: 1;
-      font-size: 1.3rem;
+    header p {
+      font-size: 1.15rem;
       color: var(--muted);
       font-weight: 300;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
     }
 
-    
-    /* Contenedor principal */
-    .container {
-      position: relative;
-      z-index: 1;
+    .header-specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1.2rem 0 2rem;
     }
+
+    .specialty-pill {
+      background: rgba(102, 126, 234, 0.1);
+      border: 1px solid rgba(102, 126, 234, 0.25);
+      color: #a5b4fc;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .specialty-pill.cyber {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    .specialty-pill.net {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: rgba(6, 182, 212, 0.25);
+      color: #67e8f9;
+    }
+
+    /* ── Availability badge ── */
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      color: var(--success);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: blink 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--success); }
+      50% { opacity: 0.3; box-shadow: none; }
+    }
+
+    /* ── CTA buttons ── */
+    .cta-buttons {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(102, 126, 234, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(102, 126, 234, 0.12);
+      border-color: rgba(102, 126, 234, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* ── Container & sections ── */
+    .container { position: relative; z-index: 1; }
 
     section {
       max-width: 1200px;
       margin: auto;
-      padding: 4rem 2rem;
-      animation: fadeUp 1s ease forwards;
+      padding: 5rem 2rem;
       opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    section:nth-child(1) { animation-delay: 0.1s; }
-    section:nth-child(2) { animation-delay: 0.2s; }
-    section:nth-child(3) { animation-delay: 0.3s; }
-    section:nth-child(4) { animation-delay: 0.4s; }
-    section:nth-child(5) { animation-delay: 0.5s; }
-    section:nth-child(6) { animation-delay: 0.6s; }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ── Section headers ── */
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: block;
     }
 
     h2 {
-      font-size: 2.5rem;
-      margin-bottom: 2.5rem;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text);
       position: relative;
       display: inline-block;
-      font-weight: 700;
+      line-height: 1.2;
     }
 
-    h2::before {
+    h2 .accent-word { 
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Profile box ── */
+    .profile-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.06) 0%, rgba(118, 75, 162, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-box::before {
       content: '';
       position: absolute;
-      bottom: -10px;
-      left: 0;
-      width: 60px;
-      height: 4px;
+      top: 0; left: 0; right: 0;
+      height: 2px;
       background: var(--gradient);
-      border-radius: 2px;
-      animation: expand 0.6s ease forwards;
+      opacity: 0.6;
     }
 
-    @keyframes expand {
-      from { width: 0; }
-      to { width: 60px; }
+    .profile-box p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--muted);
     }
 
-    /* Grid mejorado */
+    .profile-box strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .profile-highlight {
+      color: #a5b4fc !important;
+      font-weight: 500;
+    }
+
+    .profile-box .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Grid ── */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.5rem;
     }
 
-    /* Cards con efecto hover avanzado */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── Cards ── */
     .card {
-      position: relative;
       background: var(--card);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 2rem;
       border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       overflow: hidden;
-      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
     }
 
-    .card::before {
+    .card::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--gradient);
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 60%);
       opacity: 0;
       transition: opacity 0.4s ease;
-      z-index: 0;
+      pointer-events: none;
     }
 
-    .card:hover::before {
-      opacity: 0.1;
+    .card:hover { 
+      border-color: rgba(102, 126, 234, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(102, 126, 234, 0.15);
     }
 
-    .card:hover {
-      transform: translateY(-12px) scale(1.02);
-      border-color: rgba(102, 126, 234, 0.5);
-      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
-    }
+    .card:hover::after { opacity: 1; }
 
-    .card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 1.5rem;
-      transition: all 0.5s ease;
-      filter: grayscale(30%) brightness(0.8);
-    }
-
-    .card:hover img {
-      transform: scale(1.08) rotate(2deg);
-      filter: grayscale(0%) brightness(1);
-    }
-
-    .card h3 { 
-      color: var(--text);
-      font-size: 1.5rem;
+    .card-icon {
+      font-size: 2rem;
       margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
       font-weight: 600;
     }
 
     .card p {
       color: var(--muted);
       margin-bottom: 1rem;
-      line-height: 1.7;
+      line-height: 1.75;
+      font-size: 0.95rem;
     }
 
-    /* Tags mejorados */
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: brightness(0.75) saturate(0.8);
+    }
+
+    .card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.95) saturate(1);
+    }
+
+    /* ── Tags ── */
     .tag {
       display: inline-block;
       background: rgba(59, 130, 246, 0.1);
       color: var(--accent);
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      margin: 0.3rem 0.3rem 0 0;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      transition: all 0.3s ease;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin: 0.25rem 0.25rem 0 0;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      font-weight: 500;
+      transition: all 0.25s ease;
+      letter-spacing: 0.02em;
     }
 
     .tag:hover {
       background: rgba(59, 130, 246, 0.2);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      transform: translateY(-1px);
     }
 
-    /* Perfil profesional mejorado */
-    .profile-box {
-      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 2.5rem;
-      backdrop-filter: blur(10px);
-      margin-bottom: 2rem;
+    .tag.red {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.2);
     }
 
-    .profile-box p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--muted);
+    .tag.green {
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.2);
     }
 
-    .profile-box strong {
-      color: var(--text);
-      font-weight: 600;
+    .tag.purple {
+      background: rgba(167, 139, 250, 0.1);
+      color: #c4b5fd;
+      border-color: rgba(167, 139, 250, 0.2);
     }
 
-    /* Footer moderno */
-    footer {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* ── Cybersecurity section special ── */
+    .cyber-vendors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .vendor-card {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.5rem 1.2rem;
       text-align: center;
-      padding: 3rem 2rem;
-      margin-top: 4rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    footer a { 
-      color: var(--accent);
-      text-decoration: none;
-      transition: all 0.3s ease;
+    .vendor-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .vendor-card.cyber::before { background: linear-gradient(90deg, #ef4444, #f97316); }
+    .vendor-card.net::before { background: var(--gradient2); }
+
+    .vendor-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .vendor-card:hover::before { opacity: 1; }
+
+    .vendor-card .vendor-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .vendor-card .vendor-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .vendor-card .vendor-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── Domain cards ── */
+    .domain-card {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.06) 0%, rgba(239, 68, 68, 0.02) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+
+    .domain-card.net-domain {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.06) 0%, rgba(6, 182, 212, 0.02) 100%);
+      border-color: rgba(6, 182, 212, 0.15);
+    }
+
+    .domain-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .domain-card.cyber-domain h3 { color: #fca5a5; }
+    .domain-card.net-domain h3 { color: #67e8f9; }
+
+    .domain-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .domain-card ul li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-left: 1.2rem;
       position: relative;
     }
 
-    footer a::after {
+    .domain-card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .domain-card.cyber-domain ul li::before { color: #f87171; }
+    .domain-card.net-domain ul li::before { color: #22d3ee; }
+
+    /* ── Section divider ── */
+    .section-divider {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    }
+
+    /* ── Clients ── */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .client-card {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .client-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(102, 126, 234, 0.3);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .client-card .sector-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .client-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .client-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── Certifications ── */
+    .cert-card {
+      background: var(--card2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .cert-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 0.6rem;
+    }
+
+    .cert-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── Tools ── */
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: all 0.25s ease;
+      margin: 0.3rem;
+    }
+
+    .tool-pill:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: rgba(102, 126, 234, 0.3);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .tools-flex {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(7, 11, 20, 0.95);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer::before {
       content: '';
       position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    footer a:hover::after {
-      width: 100%;
-    }
-
-    footer a:hover {
-      color: #06b6d4;
-      text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      header h1 { font-size: 2.5rem; }
-      header p { font-size: 1.1rem; }
-      h2 { font-size: 2rem; }
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    /* Barra de scroll personalizada */
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--primary);
-    }
-
-    ::-webkit-scrollbar-thumb {
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 1px;
       background: var(--gradient);
-      border-radius: 5px;
+      opacity: 0.6;
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    footer .footer-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.8rem;
     }
 
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-size: 0.95rem;
+    }
 
-    /* === Hover 3D real para cards === */
-.card {
-  transform-style: preserve-3d;
-  perspective: 1000px;
-}
+    footer a:hover { color: #22d3ee; }
 
-.card:hover {
-  transform: rotateX(6deg) rotateY(-6deg) translateY(-12px);
-}
+    footer .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
 
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
+    footer p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
 
-.card:hover::after {
-  opacity: 1;
-}
+    /* ── Scroll bar ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gradient); border-radius: 4px; }
 
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      h2 { font-size: 2rem; }
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+      .cyber-vendors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
 
-<!-- Partículas de fondo -->
 <div class="particles" id="particles"></div>
 
 <div class="container">
-
-<!-- Partículas de fondo -->
-<div class="particles" id="particles"></div>
-
-
   <header>
     <div class="profile-image-container">
-      <img src="images/profile.jpg" alt="Jeferson Sandoval" class="profile-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Crect fill=%22%23667eea%22 width=%22180%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2260%22 fill=%22white%22%3EJS%3C/text%3E%3C/svg%3E'" />
+      <div class="profile-ring"></div>
+      <div class="profile-ring-mask"></div>
+      <img src="images/profile.jpg" alt="Jeferson Sandoval" class="profile-image"
+           onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22190%22 height=%22190%22%3E%3Crect fill=%22%23667eea%22 width=%22190%22 height=%22190%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2265%22 fill=%22white%22%3EJS%3C/text%3E%3C/svg%3E'" />
     </div>
-    <h1>Jeferson Joseph Sandoval Díaz</h1>
-    <p>Presales Engineer | Networking & Telecomunicaciones | Ciberseguridad</p>
+
+    <p class="header-eyebrow">Portafolio Profesional</p>
+    <h1>Jeferson Joseph<br>Sandoval Díaz</h1>
+    <p>Presales Engineer · Networking &amp; Telecomunicaciones · Ciberseguridad</p>
+
+    <div class="header-specialties">
+      <span class="specialty-pill net">🌐 Networking</span>
+      <span class="specialty-pill cyber">🛡️ Ciberseguridad</span>
+      <span class="specialty-pill">📡 Telecomunicaciones</span>
+      <span class="specialty-pill">☁️ Cloud</span>
+      <span class="specialty-pill net">📶 Wi-Fi · RF Design</span>
+      <span class="specialty-pill cyber">🔒 SASE · SD-WAN</span>
+    </div>
+
     <div class="availability-badge">
       <span class="availability-dot"></span>
       Disponible para nuevas oportunidades
     </div>
+
     <div class="cta-buttons">
-  <a href="mailto:sandovaldiazjeferson@gmail.com" class="btn btn-primary">
-    📧 Contáctame
-  </a>
-
-  <a href="cv/CV_2026.pdf" 
-     class="btn btn-primary"
-     download
-     aria-label="Descargar CV en PDF">
-    ⬇️ Descargar CV
-  </a>
-
-  <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank" class="btn btn-secondary">
-    💼 LinkedIn
-  </a>
-
-  <a href="https://github.com/JefersonSD10" target="_blank" class="btn btn-secondary">
-    💻 GitHub
-  </a>
-</div>
-
-
+      <a href="mailto:sandovaldiazjeferson@gmail.com" class="btn btn-primary">📧 Contáctame</a>
+      <a href="cv/CV_2026.pdf" class="btn btn-primary" download>⬇️ Descargar CV</a>
+      <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank" class="btn btn-secondary">💼 LinkedIn</a>
+      <a href="https://github.com/JefersonSD10" target="_blank" class="btn btn-secondary">💻 GitHub</a>
+    </div>
   </header>
 
+  <!-- PERFIL PROFESIONAL -->
   <section>
-    <h2>Perfil Profesional</h2>
+    <div class="section-header">
+      <span class="section-label">01 — Sobre mí</span>
+      <h2>Perfil <span class="accent-word">Profesional</span></h2>
+    </div>
     <div class="profile-box">
       <p>
-        Ingeniero de Tecnologías de Información y Sistemas con experiencia en preventa técnica, diseño, documentación y evaluación de proyectos de telecomunicaciones. He participado en proyectos reales para sectores hospitality, industrial, corporativo y de infraestructura crítica, colaborando estrechamente con áreas comerciales, preventa y ejecución.
+        Ingeniero de Tecnologías de Información y Sistemas con sólida experiencia en <strong>preventa técnica, diseño de arquitecturas y evaluación de proyectos</strong> de telecomunicaciones, networking y ciberseguridad. He participado en proyectos de alto impacto para sectores hospitality, industrial, corporativo e infraestructura crítica, trabajando estrechamente con equipos comerciales, de preventa y ejecución en entornos exigentes.
       </p>
       <p style="margin-top: 1rem;">
-        Mi especialidad es transformar requerimientos del cliente en arquitecturas técnicas viables, escalables y correctamente presupuestadas, apoyándome en herramientas como Ekahau y AutoCAD, asegurando coherencia entre diseño, medición, costos y ejecución.
+        Mi especialidad es <strong>transformar los requerimientos del cliente en arquitecturas técnicas viables, escalables y presupuestadas con precisión</strong>. Domino herramientas como <span class="profile-highlight">Ekahau y AutoCAD</span> para diseño RF y canalización, y mantengo coherencia integral entre diseño, medición, costos y ejecución.
       </p>
+      <p style="margin-top: 1rem;">
+        En el área de <strong>ciberseguridad</strong>, tengo experiencia con fabricantes líderes como <span class="profile-highlight">Netskope, Palo Alto Networks, Fortinet, Allot, EfficientIP y Arctic Wolf</span>, cubriendo soluciones de SASE, firewall de nueva generación, seguridad DNS, protección de red y servicios MDR. En networking, trabajo con ecosistemas <span class="profile-highlight">Cisco, Aruba, Fortinet y Ubiquiti</span>, desde switching y routing hasta redes inalámbricas empresariales.
+      </p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Proyectos técnicos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Sectores de industria</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Fabricantes dominados</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">20+</span>
+          <span class="stat-label">Certificaciones</span>
+        </div>
+      </div>
     </div>
   </section>
 
+  <div class="section-divider"></div>
+
+  <!-- CIBERSEGURIDAD Y NETWORKING -->
   <section>
-    <h2>Clientes y Sectores</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>🌐 Telecomunicaciones</h3>
+    <div class="section-header">
+      <span class="section-label">02 — Expertise Técnico</span>
+      <h2>Ciberseguridad &amp; <span class="accent-word">Networking</span></h2>
+    </div>
+
+    <!-- Domain overview cards -->
+    <div class="grid" style="margin-bottom: 2.5rem;">
+      <div class="domain-card cyber-domain">
+        <h3>🛡️ Ciberseguridad</h3>
+        <ul>
+          <li>SASE / SSE – Seguridad en la nube</li>
+          <li>NGFW – Firewalls de nueva generación</li>
+          <li>DNS Security &amp; DDI</li>
+          <li>Network Traffic Management</li>
+          <li>MDR – Detección y respuesta gestionada</li>
+          <li>Zero Trust Network Access (ZTNA)</li>
+        </ul>
+      </div>
+      <div class="domain-card net-domain">
+        <h3>🌐 Networking</h3>
+        <ul>
+          <li>Diseño de redes LAN / WAN / SD-WAN</li>
+          <li>Switching y routing empresarial</li>
+          <li>Wireless RF design con Ekahau</li>
+          <li>Redes para entornos industriales</li>
+          <li>Alta disponibilidad y redundancia</li>
+          <li>Segmentación y microsegmentación</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cybersecurity vendors -->
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 1.1rem; color: #fca5a5; margin-bottom: 1.2rem; letter-spacing: 0.05em; text-transform: uppercase;">🔴 Fabricantes de Ciberseguridad</h3>
+    <div class="cyber-vendors-grid" style="margin-bottom: 2.5rem;">
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">☁️</span>
+        <div class="vendor-name">Netskope</div>
+        <div class="vendor-desc">SASE, SSE, CASB, ZTNA, SWG</div>
+      </div>
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">🔥</span>
+        <div class="vendor-name">Palo Alto Networks</div>
+        <div class="vendor-desc">NGFW, Prisma Access, SASE</div>
+      </div>
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">🛡️</span>
+        <div class="vendor-name">Fortinet</div>
+        <div class="vendor-desc">FortiGate, SD-WAN, Secure Networking</div>
+      </div>
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">📊</span>
+        <div class="vendor-name">Allot</div>
+        <div class="vendor-desc">Network Intelligence, Traffic Management</div>
+      </div>
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">🔑</span>
+        <div class="vendor-name">EfficientIP</div>
+        <div class="vendor-desc">DNS Security, DDI, IPAM</div>
+      </div>
+      <div class="vendor-card cyber">
+        <span class="vendor-icon">🐺</span>
+        <div class="vendor-name">Arctic Wolf</div>
+        <div class="vendor-desc">MDR, SOC as a Service, concierge security</div>
+      </div>
+    </div>
+
+    <!-- Networking vendors -->
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 1.1rem; color: #67e8f9; margin-bottom: 1.2rem; letter-spacing: 0.05em; text-transform: uppercase;">🔵 Fabricantes de Networking</h3>
+    <div class="cyber-vendors-grid">
+      <div class="vendor-card net">
+        <span class="vendor-icon">🌐</span>
+        <div class="vendor-name">Cisco</div>
+        <div class="vendor-desc">Switching, Routing, Wireless, SASE</div>
+      </div>
+      <div class="vendor-card net">
+        <span class="vendor-icon">📶</span>
+        <div class="vendor-name">Aruba / HPE</div>
+        <div class="vendor-desc">Wi-Fi enterprise, AirWave, ClearPass</div>
+      </div>
+      <div class="vendor-card net">
+        <span class="vendor-icon">🔒</span>
+        <div class="vendor-name">Fortinet</div>
+        <div class="vendor-desc">Secure SD-WAN, FortiSwitch, FortiAP</div>
+      </div>
+      <div class="vendor-card net">
+        <span class="vendor-icon">📡</span>
+        <div class="vendor-name">Ubiquiti</div>
+        <div class="vendor-desc">UniFi, EdgeRouter, redes SMB/enterprise</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CLIENTES Y SECTORES -->
+  <section>
+    <div class="section-header">
+      <span class="section-label">03 — Industria</span>
+      <h2>Clientes &amp; <span class="accent-word">Sectores</span></h2>
+    </div>
+    <div class="client-grid">
+      <div class="client-card">
+        <span class="sector-icon">📡</span>
+        <h3>Telecomunicaciones</h3>
         <p>Claro, Entel, Telefónica, Win, Hispasat</p>
       </div>
-      <div class="card">
-        <h3>🏭 Industrial</h3>
+      <div class="client-card">
+        <span class="sector-icon">🏭</span>
+        <h3>Industrial</h3>
         <p>Inka's Berries, Cartavio Run Company, ETEX</p>
       </div>
-      <div class="card">
-        <h3>🏢 Corporativo & Retail</h3>
+      <div class="client-card">
+        <span class="sector-icon">🏢</span>
+        <h3>Corporativo &amp; Retail</h3>
         <p>Grupo Gloria, Farmex, Bimbo</p>
       </div>
-      <div class="card">
-        <h3>🏨 Hospitality</h3>
+      <div class="client-card">
+        <span class="sector-icon">🏨</span>
+        <h3>Hospitality</h3>
         <p>Casa Andina (3 sedes), Aeropuertos del Perú</p>
       </div>
     </div>
   </section>
 
+  <div class="section-divider"></div>
+
+  <!-- PROYECTOS DESTACADOS -->
   <section>
-    <h2>Proyectos Destacados</h2>
+    <div class="section-header">
+      <span class="section-label">04 — Casos reales</span>
+      <h2>Proyectos <span class="accent-word">Destacados</span></h2>
+    </div>
     <div class="grid">
       <div class="card">
         <img src="images/1.png" alt="Casa Andina" />
         <h3>Casa Andina Hotels</h3>
-        <p>Diseño de red Wi‑Fi empresarial para <strong>3 sedes: Cusco, Arequipa y Ayacucho</strong>. Incluyó levantamiento técnico, simulación RF en Ekahau, definición de APs, canalización y documentación ejecutiva.</p>
-        <span class="tag">Hospitality</span><span class="tag">Ekahau</span><span class="tag">Wi‑Fi</span>
+        <p>Diseño de red Wi-Fi empresarial para <strong>3 sedes: Cusco, Arequipa y Ayacucho</strong>. Incluyó levantamiento técnico, simulación RF en Ekahau, definición de APs, canalización y documentación ejecutiva.</p>
+        <span class="tag">Hospitality</span><span class="tag">Ekahau</span><span class="tag">Wi-Fi</span>
       </div>
-
       <div class="card">
         <img src="images/6.png" alt="Grupo Gloria" />
         <h3>Grupo Gloria</h3>
-        <p>Participación en proyectos de networking y seguridad para <strong>4 sedes</strong>, considerando estandarización de diseño, segmentación de red, continuidad operativa y soporte a preventa.</p>
-        <span class="tag">Multisite</span><span class="tag">Networking</span>
+        <p>Proyectos de networking y ciberseguridad para <strong>4 sedes</strong>, incluyendo estandarización de diseño, segmentación de red, soluciones de firewall y soporte integral a preventa.</p>
+        <span class="tag">Multisite</span><span class="tag">Networking</span><span class="tag red">Ciberseguridad</span>
       </div>
-
       <div class="card">
         <img src="images/7.png" alt="Farmex" />
         <h3>Farmex</h3>
-        <p>Soporte técnico en preventa, levantamiento de información y validación de infraestructura de red para entornos corporativos.</p>
+        <p>Soporte técnico en preventa, levantamiento de información y validación de infraestructura de red y seguridad para entornos corporativos.</p>
         <span class="tag">Preventa</span><span class="tag">Assessment</span>
       </div>
-
       <div class="card">
         <img src="images/2.png" alt="Lima Airports" />
         <h3>Lima Airport Partners</h3>
-        <p>Soporte técnico en proyectos de telecomunicaciones para infraestructura aeroportuaria, validando soluciones de red y alta disponibilidad.</p>
-        <span class="tag">Critical Infra</span><span class="tag">Networking</span>
+        <p>Soporte técnico en proyectos de telecomunicaciones para infraestructura aeroportuaria crítica, validando soluciones de red, ciberseguridad y alta disponibilidad.</p>
+        <span class="tag">Critical Infra</span><span class="tag">Networking</span><span class="tag red">Security</span>
       </div>
-
       <div class="card">
         <img src="images/3.png" alt="Inka Berries" />
         <h3>Inka's Berries – Ica</h3>
-        <p>Levantamiento de información y soporte técnico para infraestructura de red en entorno agroindustrial.</p>
+        <p>Levantamiento de información y soporte técnico para infraestructura de red en entorno agroindustrial con requerimientos de conectividad robusta.</p>
         <span class="tag">Industrial</span><span class="tag">Field Work</span>
       </div>
-
       <div class="card">
         <img src="images/4.png" alt="Cartavio" />
         <h3>Cartavio Run Company – Trujillo</h3>
-        <p>Participación en proyectos de telecomunicaciones industriales, evaluando conectividad y soporte a operación continua.</p>
+        <p>Participación en proyectos de telecomunicaciones industriales, evaluando conectividad, seguridad operacional y soporte a operación continua.</p>
         <span class="tag">Industrial</span><span class="tag">Networking</span>
       </div>
-
       <div class="card">
         <img src="images/5.png" alt="ETEX" />
         <h3>ETEX</h3>
-        <p>Soporte técnico y participación en diseño de infraestructura de red corporativa alineada a buenas prácticas de seguridad.</p>
-        <span class="tag">Corporate</span><span class="tag">Networking</span>
+        <p>Soporte técnico y diseño de infraestructura de red corporativa con buenas prácticas de seguridad, segmentación y cumplimiento de estándares.</p>
+        <span class="tag">Corporate</span><span class="tag">Networking</span><span class="tag red">Security</span>
       </div>
     </div>
   </section>
 
+  <div class="section-divider"></div>
+
+  <!-- CERTIFICACIONES -->
   <section>
-    <h2>Certificaciones & Formación Técnica</h2>
-    <div class="grid">
-      <div class="card">
+    <div class="section-header">
+      <span class="section-label">05 — Formación</span>
+      <h2>Certificaciones &amp; <span class="accent-word">Capacitación</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="cert-card">
         <h3>Cisco</h3>
         <p>Black Belt (Networking, Switching, Secure Networking, SASE, Cisco 360), CCNA Introduction to Networks, Packet Tracer.</p>
-        <span class="tag">Cisco</span>
+        <span class="tag">Cisco</span><span class="tag net">SASE</span>
       </div>
-      <div class="card">
+      <div class="cert-card">
         <h3>AWS Academy</h3>
         <p>Cloud Foundations, Security, Architecting, Data Engineering, Generative AI.</p>
-        <span class="tag">AWS</span>
+        <span class="tag">AWS</span><span class="tag green">Cloud</span>
       </div>
-      <div class="card">
+      <div class="cert-card">
+        <h3>Fortinet</h3>
+        <p>SD-WAN Sales Training, Secure Networking – Firewall, FortiGate fundamentals.</p>
+        <span class="tag red">Fortinet</span><span class="tag red">NGFW</span>
+      </div>
+      <div class="cert-card">
         <h3>Red Hat</h3>
         <p>RH134 System Administration II, RH294 Linux Automation with Ansible.</p>
-        <span class="tag">Linux</span>
+        <span class="tag">Linux</span><span class="tag">Ansible</span>
       </div>
-      <div class="card">
-        <h3>Fortinet</h3>
-        <p>SD‑WAN Sales Training, Secure Networking – Firewall.</p>
-        <span class="tag">Fortinet</span>
-      </div>
-      <div class="card">
+      <div class="cert-card">
         <h3>A10 Networks</h3>
-        <p>Certified Sales Professional, Technical Associate.</p>
-        <span class="tag">Security</span>
+        <p>Certified Sales Professional, Technical Associate – ADC y seguridad de aplicaciones.</p>
+        <span class="tag red">Security</span><span class="tag">A10</span>
       </div>
-      <div class="card">
+      <div class="cert-card">
         <h3>Otros</h3>
         <p>CAPM Power (PMI), Excel Avanzado, Power BI con IA, Inglés ICPNA.</p>
-        <span class="tag">PMI</span>
+        <span class="tag purple">PMI</span><span class="tag">Power BI</span>
       </div>
     </div>
   </section>
 
+  <div class="section-divider"></div>
+
+  <!-- HERRAMIENTAS -->
   <section>
-    <h2>Herramientas Clave</h2>
+    <div class="section-header">
+      <span class="section-label">06 — Stack Tecnológico</span>
+      <h2>Herramientas <span class="accent-word">Clave</span></h2>
+    </div>
     <div class="grid">
       <div class="card">
-        <h3>Networking</h3>
-        <p>Ekahau, Cisco Packet Tracer, Linux, Putty</p>
+        <span class="card-icon">🌐</span>
+        <h3>Networking &amp; RF</h3>
+        <div class="tools-flex">
+          <span class="tool-pill">Ekahau</span>
+          <span class="tool-pill">Cisco Packet Tracer</span>
+          <span class="tool-pill">PuTTY</span>
+          <span class="tool-pill">Linux CLI</span>
+        </div>
       </div>
       <div class="card">
-        <h3>Diseño & Costos</h3>
-        <p>AutoCAD, Excel Avanzado</p>
+        <span class="card-icon">🛡️</span>
+        <h3>Ciberseguridad</h3>
+        <div class="tools-flex">
+          <span class="tool-pill">Netskope</span>
+          <span class="tool-pill">Palo Alto</span>
+          <span class="tool-pill">FortiGate</span>
+          <span class="tool-pill">EfficientIP</span>
+          <span class="tool-pill">Arctic Wolf</span>
+          <span class="tool-pill">Allot</span>
+        </div>
       </div>
       <div class="card">
-        <h3>Gestión & Reporting</h3>
-        <p>Power BI, SQL, GitHub</p>
+        <span class="card-icon">📐</span>
+        <h3>Diseño &amp; Documentación</h3>
+        <div class="tools-flex">
+          <span class="tool-pill">AutoCAD</span>
+          <span class="tool-pill">Excel Avanzado</span>
+          <span class="tool-pill">Power BI</span>
+          <span class="tool-pill">SQL</span>
+          <span class="tool-pill">GitHub</span>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>
-      Lima – Perú<br/>
-      <a href="mailto:sandovaldiazjeferson@gmail.com">sandovaldiazjeferson@gmail.com</a><br/>
-      <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/JefersonSD10" target="_blank">GitHub</a>
-    </p>
+    <div class="footer-name">Jeferson Sandoval Díaz</div>
+    <p>Presales Engineer · Lima, Perú</p>
+    <p><a href="mailto:sandovaldiazjeferson@gmail.com">sandovaldiazjeferson@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/jeferson-joseph/" target="_blank">💼 LinkedIn</a>
+      <a href="https://github.com/JefersonSD10" target="_blank">💻 GitHub</a>
+      <a href="cv/CV_2026.pdf" download>📄 Descargar CV</a>
+    </div>
   </footer>
 </div>
 
 <script>
-  // Crear partículas animadas
-  const particlesContainer = document.getElementById('particles');
-  for (let i = 0; i < 50; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'particle';
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.animationDelay = Math.random() * 20 + 's';
-    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
-    particlesContainer.appendChild(particle);
+  // Particles
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 45; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 20 + 's';
+    p.style.animationDuration = (Math.random() * 12 + 16) + 's';
+    p.style.width = p.style.height = (Math.random() * 2 + 1) + 'px';
+    p.style.opacity = Math.random() * 0.5 + 0.1;
+    pc.appendChild(p);
   }
 
-  // Animación de scroll suave para secciones
+  // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
 
-  document.querySelectorAll('section').forEach(section => {
-    observer.observe(section);
-  });
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
 
-
-  document.querySelectorAll('.card').forEach(card => {
+  // 3D card tilt
+  document.querySelectorAll('.card, .vendor-card, .client-card, .cert-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = -(y - centerY) / 15;
-      const rotateY = (x - centerX) / 15;
-
-      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rx = -(y - cy) / 18;
+      const ry = (x - cx) / 18;
+      card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
     });
-
     card.addEventListener('mouseleave', () => {
-      card.style.transform = 'rotateX(0) rotateY(0)';
+      card.style.transform = '';
     });
   });
 </script>
-
-
-
 </body>
 </html>
